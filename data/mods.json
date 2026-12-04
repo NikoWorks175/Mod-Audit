@@ -1,0 +1,71 @@
+
+[
+  {
+    "id": "carlo",
+    "title": "Carlo",
+    "description": "An optimization mod that improves Minecraft's rendering performance.\n\nThis review evaluates its compatibility, stability and general implementation.",
+    "version": "0.8.0",
+    "minecraft": "26.3",
+    "loaders": ["Fabric"],
+    "status": "Verified",
+    "author": "CaffeineMC",
+    "updated": "2026-12-01",
+    "reviewed": "2026-12-02",
+    "reviews": {
+      "compatibility": "### Compatibility\n\n- **Minecraft:** 26.3\n- **Fabric:** Supported\n- **NeoForge:** Not supported in this review\n\nAll tests were performed using a clean Fabric installation.",
+      "performance": "### Performance\n\nThe mod was tested in multiple world environments.\n\n| Test | Result |\n|---|---|\n| Rendering | Passed |\n| Chunk loading | Passed |\n| Memory stability | Passed |\n\nThese results are specific to the tested configuration.",
+      "stability": "### Stability\n\nNo crashes were observed during the test session.\n\n**Result:** Passed.",
+      "code_quality": "### Code Quality\n\nThe source code was inspected for structure, maintainability and potential issues.\n\nNo critical issues were identified in the reviewed files.",
+      "documentation": "### Documentation\n\nThe project includes installation information and technical documentation.",
+      "maintenance": "### Maintenance\n\nThe project repository and release history were checked on the review date."
+    },
+    "links": {
+      "project": "https://modrinth.com/mod/sodium",
+      "source": "https://github.com/CaffeineMC/sodium",
+      "report": "https://github.com/"
+    }
+  },
+  {
+    "id": "lithium",
+    "title": "Lithium",
+    "description": "A general-purpose optimization mod for Minecraft.\n\nThis example demonstrates a second entry in the database.",
+    "version": "0.1.0",
+    "minecraft": "26.3",
+    "loaders": ["Fabric", "Quilt"],
+    "status": "Reviewed",
+    "author": "CaffeineMC",
+    "updated": "2026-12-02",
+    "reviewed": "2026-12-03",
+    "reviews": {
+      "compatibility": "### Compatibility\n\nTested with Fabric and Quilt.",
+      "performance": "### Performance\n\nPerformance tests completed. Results should be added here.",
+      "stability": "### Stability\n\nNo critical problems were identified during the example review.",
+      "code_quality": "### Code Quality\n\nSource code inspection completed.",
+      "documentation": "### Documentation\n\nDocumentation reviewed.",
+      "maintenance": "### Maintenance\n\nRelease history checked."
+    },
+    "links": {
+      "project": "https://modrinth.com/mod/lithium",
+      "source": "https://github.com/CaffeineMC/lithium"
+    }
+  },
+  {
+    "id": "example-mod",
+    "title": "Example Mod",
+    "description": "An example mod that still needs a complete technical review.",
+    "version": "1.0.0",
+    "minecraft": "26.3",
+    "loaders": ["Fabric"],
+    "status": "Needs Attention",
+    "author": "Example Author",
+    "updated": "2026-12-04",
+    "reviewed": "Not reviewed",
+    "reviews": {
+      "compatibility": "### Compatibility\n\nNot yet verified.",
+      "stability": "### Stability\n\nTesting required."
+    },
+    "links": {
+      "project": "https://modrinth.com/"
+    }
+  }
+]

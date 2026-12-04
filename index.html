@@ -1,0 +1,1507 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#010409">
+  <meta name="description" content="Independent technical reviews of Minecraft mods.">
+
+  <title>Mod Audit</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,400,0,0" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      --canvas: #ffffff;
+      --canvas-subtle: #f6f8fa;
+      --canvas-inset: #f6f8fa;
+
+      --fg: #1f2328;
+      --fg-muted: #59636e;
+      --fg-subtle: #818b98;
+
+      --border: #d1d9e0;
+      --border-muted: #e5e9ed;
+
+      --accent: #0969da;
+      --accent-hover: #0550ae;
+
+      --success: #1a7f37;
+      --success-bg: #dafbe1;
+
+      --warning: #9a6700;
+      --warning-bg: #fff8c5;
+
+      --danger: #cf222e;
+      --danger-bg: #ffebe9;
+
+      --header: #010409;
+      --header-fg: #f0f6fc;
+      --header-muted: #9198a1;
+
+      --shadow: 0 1px 0 rgba(31, 35, 40, 0.04);
+      --radius: 6px;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+
+      --canvas: #0d1117;
+      --canvas-subtle: #161b22;
+      --canvas-inset: #010409;
+
+      --fg: #f0f6fc;
+      --fg-muted: #9198a1;
+      --fg-subtle: #6e7681;
+
+      --border: #30363d;
+      --border-muted: #21262d;
+
+      --accent: #4493f8;
+      --accent-hover: #6cb6ff;
+
+      --success: #3fb950;
+      --success-bg: #12261e;
+
+      --warning: #d29922;
+      --warning-bg: #2b2111;
+
+      --danger: #f85149;
+      --danger-bg: #2d1619;
+
+      --shadow: none;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--fg);
+      font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        "Noto Sans",
+        Helvetica,
+        Arial,
+        sans-serif;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      color: inherit;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .icon {
+      font-family: "Material Symbols Outlined";
+      font-weight: normal;
+      font-style: normal;
+      font-size: 19px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      direction: ltr;
+      -webkit-font-feature-settings: "liga";
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+
+    .header {
+      height: 64px;
+      background: var(--header);
+      color: var(--header-fg);
+      border-bottom: 1px solid #30363d;
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      color: var(--header-fg);
+      font-size: 16px;
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .brand:hover {
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .theme-control {
+      position: relative;
+    }
+
+    .theme-button {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--header-fg);
+      background: transparent;
+      border: 1px solid #3d444d;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .theme-button:hover {
+      background: #21262d;
+      border-color: #6e7681;
+    }
+
+    .theme-menu {
+      position: absolute;
+      z-index: 20;
+      top: 42px;
+      right: 0;
+      width: 170px;
+      padding: 5px;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+      display: none;
+    }
+
+    .theme-menu.open {
+      display: block;
+    }
+
+    .theme-option {
+      width: 100%;
+      padding: 7px 9px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: transparent;
+      border: 0;
+      border-radius: 4px;
+      color: var(--fg);
+      text-align: left;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .theme-option:hover {
+      background: var(--canvas-subtle);
+    }
+
+    .theme-option.selected {
+      color: var(--accent);
+    }
+
+    /* Main layout */
+
+    .main {
+      max-width: 1012px;
+      min-height: calc(100vh - 130px);
+      margin: 0 auto;
+      padding: 32px 24px 64px;
+    }
+
+    .page-heading {
+      margin-bottom: 24px;
+    }
+
+    .page-heading h1 {
+      margin: 0 0 5px;
+      font-size: 24px;
+      line-height: 1.25;
+      font-weight: 500;
+    }
+
+    .page-description {
+      margin: 0;
+      color: var(--fg-muted);
+      font-size: 14px;
+    }
+
+    /* Search */
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+    }
+
+    .search-icon {
+      position: absolute;
+      top: 50%;
+      left: 10px;
+      transform: translateY(-50%);
+      color: var(--fg-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 34px;
+      padding: 0 12px 0 36px;
+      color: var(--fg);
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      outline: none;
+      font-size: 13px;
+      box-shadow: var(--shadow);
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(9, 105, 218, 0.15);
+    }
+
+    .search-input::placeholder {
+      color: var(--fg-subtle);
+    }
+
+    .result-count {
+      flex-shrink: 0;
+      color: var(--fg-muted);
+      font-size: 12px;
+    }
+
+    /* List */
+
+    .list-container {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .list-header {
+      min-height: 42px;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 130px;
+      align-items: center;
+      background: var(--canvas-subtle);
+      border-bottom: 1px solid var(--border);
+      color: var(--fg-muted);
+      font-size: 12px;
+    }
+
+    .list-row {
+      width: 100%;
+      min-height: 76px;
+      padding: 13px 16px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 130px;
+      align-items: center;
+      gap: 12px;
+      background: var(--canvas);
+      border: 0;
+      border-bottom: 1px solid var(--border-muted);
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .list-row:last-child {
+      border-bottom: 0;
+    }
+
+    .list-row:hover {
+      background: var(--canvas-subtle);
+    }
+
+    .mod-name {
+      margin: 0 0 3px;
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .mod-description {
+      margin: 0;
+      color: var(--fg-muted);
+      font-size: 12px;
+      line-height: 1.5;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+
+    .mod-meta {
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      color: var(--fg-subtle);
+      font-size: 11px;
+    }
+
+    .meta-dot {
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: var(--fg-subtle);
+    }
+
+    .status-cell {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      color: var(--fg-muted);
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    .status.verified {
+      color: var(--success);
+      border-color: color-mix(in srgb, var(--success) 40%, transparent);
+    }
+
+    .status.pending {
+      color: var(--warning);
+      border-color: color-mix(in srgb, var(--warning) 40%, transparent);
+    }
+
+    .status.rejected {
+      color: var(--danger);
+      border-color: color-mix(in srgb, var(--danger) 40%, transparent);
+    }
+
+    .empty-state {
+      padding: 48px 20px;
+      text-align: center;
+      color: var(--fg-muted);
+    }
+
+    .empty-state .icon {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 30px;
+      color: var(--fg-subtle);
+    }
+
+    .empty-state p {
+      margin: 0;
+    }
+
+    /* Detail page */
+
+    .detail-page {
+      display: none;
+    }
+
+    .detail-page.visible {
+      display: block;
+    }
+
+    .back-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin: 0 0 22px;
+      padding: 0;
+      color: var(--accent);
+      background: transparent;
+      border: 0;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .back-button:hover {
+      text-decoration: underline;
+    }
+
+    .detail-heading {
+      padding-bottom: 20px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .detail-title-line {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 7px;
+    }
+
+    .detail-heading h1 {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.25;
+      font-weight: 500;
+    }
+
+    .detail-description {
+      margin: 0;
+      color: var(--fg-muted);
+      font-size: 14px;
+      white-space: pre-line;
+    }
+
+    .detail-meta {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      color: var(--fg-muted);
+      font-size: 12px;
+    }
+
+    .detail-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Information table */
+
+    .section-title {
+      margin: 0 0 12px;
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    .info-section {
+      margin-bottom: 28px;
+    }
+
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      font-size: 13px;
+    }
+
+    .info-table th,
+    .info-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border-muted);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .info-table tr:last-child th,
+    .info-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .info-table th {
+      width: 150px;
+      color: var(--fg-muted);
+      background: var(--canvas-subtle);
+      font-weight: 400;
+    }
+
+    .info-table td {
+      color: var(--fg);
+    }
+
+    .loader-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .loader-tag {
+      padding: 1px 7px;
+      color: var(--fg-muted);
+      background: var(--canvas-subtle);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      font-size: 11px;
+    }
+
+    /* Review content */
+
+    .reviews-section {
+      margin-top: 28px;
+    }
+
+    .review-block {
+      padding: 18px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .review-block h2 {
+      margin: 0 0 12px;
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    .markdown {
+      color: var(--fg);
+      font-size: 13px;
+      line-height: 1.65;
+      overflow-wrap: anywhere;
+    }
+
+    .markdown > :first-child {
+      margin-top: 0;
+    }
+
+    .markdown > :last-child {
+      margin-bottom: 0;
+    }
+
+    .markdown h1,
+    .markdown h2,
+    .markdown h3,
+    .markdown h4 {
+      margin: 20px 0 9px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border-muted);
+      font-weight: 500;
+      line-height: 1.35;
+    }
+
+    .markdown h1 {
+      font-size: 20px;
+    }
+
+    .markdown h2 {
+      font-size: 17px;
+    }
+
+    .markdown h3 {
+      font-size: 15px;
+    }
+
+    .markdown h4 {
+      font-size: 14px;
+    }
+
+    .markdown p {
+      margin: 0 0 12px;
+    }
+
+    .markdown ul,
+    .markdown ol {
+      padding-left: 25px;
+      margin: 8px 0 14px;
+    }
+
+    .markdown li {
+      margin: 3px 0;
+    }
+
+    .markdown blockquote {
+      margin: 12px 0;
+      padding: 0 12px;
+      color: var(--fg-muted);
+      border-left: 3px solid var(--border);
+    }
+
+    .markdown code {
+      padding: 2px 5px;
+      color: var(--fg);
+      background: var(--canvas-subtle);
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace;
+      font-size: 12px;
+    }
+
+    .markdown pre {
+      padding: 14px;
+      overflow-x: auto;
+      background: var(--canvas-subtle);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+
+    .markdown pre code {
+      padding: 0;
+      background: transparent;
+    }
+
+    .markdown table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+    }
+
+    .markdown th,
+    .markdown td {
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .markdown th {
+      background: var(--canvas-subtle);
+      font-weight: 500;
+    }
+
+    .markdown img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .no-review {
+      color: var(--fg-muted);
+      font-style: italic;
+    }
+
+    /* Links */
+
+    .links-section {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .project-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+    }
+
+    /* Footer */
+
+    .footer {
+      max-width: 1012px;
+      margin: 0 auto;
+      padding: 20px 24px 28px;
+      border-top: 1px solid var(--border-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: var(--fg-subtle);
+      font-size: 11px;
+    }
+
+    .footer a {
+      color: var(--fg-muted);
+    }
+
+    /* Loading and errors */
+
+    .message {
+      padding: 36px 20px;
+      color: var(--fg-muted);
+      text-align: center;
+    }
+
+    .message .icon {
+      display: block;
+      margin-bottom: 9px;
+      font-size: 28px;
+    }
+
+    .message p {
+      margin: 0;
+    }
+
+    .message button {
+      margin-top: 12px;
+      padding: 5px 12px;
+      color: var(--fg);
+      background: var(--canvas-subtle);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .message button:hover {
+      background: var(--canvas);
+    }
+
+    /* Responsive */
+
+    @media (max-width: 600px) {
+      .header-inner {
+        padding: 0 16px;
+      }
+
+      .main {
+        padding: 24px 16px 48px;
+      }
+
+      .page-heading h1,
+      .detail-heading h1 {
+        font-size: 21px;
+      }
+
+      .list-header {
+        grid-template-columns: minmax(0, 1fr) 100px;
+        padding: 0 12px;
+      }
+
+      .list-row {
+        grid-template-columns: minmax(0, 1fr) 100px;
+        padding: 12px;
+        gap: 8px;
+      }
+
+      .info-table th {
+        width: 112px;
+      }
+
+      .footer {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .list-header {
+        grid-template-columns: minmax(0, 1fr) 88px;
+      }
+
+      .list-row {
+        grid-template-columns: minmax(0, 1fr) 88px;
+      }
+
+      .status {
+        font-size: 10px;
+        padding: 2px 6px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="#" id="homeLink">Mod Audit</a>
+
+      <div class="header-actions">
+        <div class="theme-control">
+          <button
+            class="theme-button"
+            id="themeButton"
+            type="button"
+            aria-label="Change appearance"
+            aria-haspopup="true"
+            aria-expanded="false"
+          >
+            <span class="icon" id="themeIcon">computer</span>
+          </button>
+
+          <div class="theme-menu" id="themeMenu">
+            <button class="theme-option" data-theme-choice="light" type="button">
+              <span class="icon">light_mode</span>
+              <span>Light</span>
+            </button>
+
+            <button class="theme-option" data-theme-choice="dark" type="button">
+              <span class="icon">dark_mode</span>
+              <span>Dark</span>
+            </button>
+
+            <button class="theme-option" data-theme-choice="system" type="button">
+              <span class="icon">computer</span>
+              <span>System</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- Home page -->
+
+    <section id="homePage">
+      <div class="page-heading">
+        <h1>Minecraft mod reviews</h1>
+        <p class="page-description">
+          Independent technical reviews of Minecraft mods.
+        </p>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <span class="icon search-icon">search</span>
+          <input
+            class="search-input"
+            id="searchInput"
+            type="search"
+            placeholder="Search mods..."
+            autocomplete="off"
+            aria-label="Search mods"
+          >
+        </div>
+
+        <span class="result-count" id="resultCount">Loading...</span>
+      </div>
+
+      <div class="list-container">
+        <div class="list-header">
+          <span>Mod</span>
+          <span>Review status</span>
+        </div>
+
+        <div id="modList">
+          <div class="message">
+            <span class="icon">progress_activity</span>
+            <p>Loading mods...</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Detail page -->
+
+    <section class="detail-page" id="detailPage">
+      <button class="back-button" id="backButton" type="button">
+        <span class="icon">arrow_back</span>
+        Back to mods
+      </button>
+
+      <div id="detailContent"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Mod Audit · Independent Minecraft mod reviews</span>
+    <span>Not affiliated with Mojang or Microsoft.</span>
+  </footer>
+
+  <script>
+    /* ----------------------------------
+       Configuration
+    ---------------------------------- */
+
+    const DATA_URL = "./data/mods.json";
+
+    const REVIEW_SECTIONS = [
+      ["compatibility", "Compatibility"],
+      ["performance", "Performance"],
+      ["stability", "Stability"],
+      ["code_quality", "Code quality"],
+      ["documentation", "Documentation"],
+      ["maintenance", "Maintenance"]
+    ];
+
+    let mods = [];
+    let currentMod = null;
+
+    /* ----------------------------------
+       Theme
+    ---------------------------------- */
+
+    const themeButton = document.getElementById("themeButton");
+    const themeMenu = document.getElementById("themeMenu");
+    const themeIcon = document.getElementById("themeIcon");
+
+    const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+
+    function getSavedTheme() {
+      try {
+        return localStorage.getItem("mod-audit-theme") || "system";
+      } catch {
+        return "system";
+      }
+    }
+
+    let selectedTheme = getSavedTheme();
+
+    function applyTheme() {
+      const actualTheme = selectedTheme === "system"
+        ? (systemTheme.matches ? "dark" : "light")
+        : selectedTheme;
+
+      document.documentElement.dataset.theme = actualTheme;
+
+      const icons = {
+        light: "light_mode",
+        dark: "dark_mode",
+        system: "computer"
+      };
+
+      themeIcon.textContent = icons[selectedTheme];
+
+      document.querySelectorAll("[data-theme-choice]").forEach(button => {
+        const isSelected = button.dataset.themeChoice === selectedTheme;
+
+        button.classList.toggle("selected", isSelected);
+        button.setAttribute("aria-pressed", String(isSelected));
+      });
+
+      document.querySelector('meta[name="theme-color"]')
+        .setAttribute("content", actualTheme === "dark" ? "#010409" : "#010409");
+    }
+
+    function setTheme(theme) {
+      if (!["light", "dark", "system"].includes(theme)) return;
+
+      selectedTheme = theme;
+
+      try {
+        localStorage.setItem("mod-audit-theme", theme);
+      } catch {
+        // The theme still works if localStorage is unavailable.
+      }
+
+      applyTheme();
+      closeThemeMenu();
+    }
+
+    function closeThemeMenu() {
+      themeMenu.classList.remove("open");
+      themeButton.setAttribute("aria-expanded", "false");
+    }
+
+    themeButton.addEventListener("click", event => {
+      event.stopPropagation();
+
+      const isOpen = themeMenu.classList.toggle("open");
+      themeButton.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    themeMenu.addEventListener("click", event => {
+      const button = event.target.closest("[data-theme-choice]");
+      if (!button) return;
+
+      setTheme(button.dataset.themeChoice);
+    });
+
+    document.addEventListener("click", event => {
+      if (!event.target.closest(".theme-control")) {
+        closeThemeMenu();
+      }
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        closeThemeMenu();
+      }
+    });
+
+    systemTheme.addEventListener("change", () => {
+      if (selectedTheme === "system") applyTheme();
+    });
+
+    applyTheme();
+
+    /* ----------------------------------
+       Utilities
+    ---------------------------------- */
+
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      })[char]);
+    }
+
+    function safeURL(value) {
+      if (!value) return null;
+
+      try {
+        const url = new URL(value, window.location.href);
+
+        if (url.protocol === "https:" || url.protocol === "http:") {
+          return url.href;
+        }
+      } catch {
+        return null;
+      }
+
+      return null;
+    }
+
+    function formatDate(value) {
+      if (!value) return "Not specified";
+
+      const date = new Date(value);
+
+      if (Number.isNaN(date.getTime())) {
+        return escapeHTML(value);
+      }
+
+      return new Intl.DateTimeFormat("en", {
+        year: "numeric",
+        month: "short",
+        day: "numeric",
+        timeZone: "UTC"
+      }).format(date);
+    }
+
+    function getStatusClass(status) {
+      const normalized = String(status || "").toLowerCase();
+
+      if (normalized === "verified") return "verified";
+      if (normalized === "pending") return "pending";
+      if (normalized === "rejected") return "rejected";
+
+      return "";
+    }
+
+    function renderStatus(status) {
+      const value = status || "Not reviewed";
+      const className = getStatusClass(value);
+
+      let icon = "info";
+
+      if (className === "verified") icon = "check_circle";
+      if (className === "pending") icon = "schedule";
+      if (className === "rejected") icon = "cancel";
+
+      return `
+        <span class="status ${className}">
+          <span class="icon" style="font-size:14px">${icon}</span>
+          ${escapeHTML(value)}
+        </span>
+      `;
+    }
+
+    function renderMarkdown(content) {
+      if (!content) {
+        return '<p class="no-review">No review available yet.</p>';
+      }
+
+      if (!window.marked || !window.DOMPurify) {
+        return `<p>${escapeHTML(content)}</p>`;
+      }
+
+      const html = marked.parse(String(content), {
+        gfm: true,
+        breaks: false
+      });
+
+      return DOMPurify.sanitize(html);
+    }
+
+    /* ----------------------------------
+       Load database
+    ---------------------------------- */
+
+    async function loadMods() {
+      const list = document.getElementById("modList");
+
+      try {
+        const response = await fetch(DATA_URL, {
+          cache: "no-cache"
+        });
+
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+
+        const data = await response.json();
+
+        if (!Array.isArray(data)) {
+          throw new Error("The JSON file must contain an array.");
+        }
+
+        mods = data.filter(mod =>
+          mod &&
+          typeof mod === "object" &&
+          typeof mod.id === "string" &&
+          typeof mod.title === "string"
+        );
+
+        renderMods();
+
+        if (window.location.hash.startsWith("#mod/")) {
+          const id = decodeURIComponent(
+            window.location.hash.slice(5)
+          );
+
+          openMod(id, false);
+        }
+
+      } catch (error) {
+        console.error("Could not load mods:", error);
+
+        list.innerHTML = `
+          <div class="message">
+            <span class="icon">error_outline</span>
+            <p>Unable to load the mod database.</p>
+            <button type="button" onclick="loadMods()">Try again</button>
+          </div>
+        `;
+
+        document.getElementById("resultCount").textContent = "Error";
+      }
+    }
+
+    /* ----------------------------------
+       Render mod list
+    ---------------------------------- */
+
+    function renderMods() {
+      const query = document.getElementById("searchInput")
+        .value
+        .trim()
+        .toLowerCase();
+
+      const filtered = mods.filter(mod => {
+        const searchable = [
+          mod.title,
+          mod.description,
+          mod.author,
+          mod.version,
+          mod.minecraft,
+          ...(Array.isArray(mod.loaders) ? mod.loaders : [])
+        ].join(" ").toLowerCase();
+
+        return searchable.includes(query);
+      });
+
+      document.getElementById("resultCount").textContent =
+        `${filtered.length} ${filtered.length === 1 ? "result" : "results"}`;
+
+      const list = document.getElementById("modList");
+
+      if (filtered.length === 0) {
+        list.innerHTML = `
+          <div class="empty-state">
+            <span class="icon">search_off</span>
+            <p>No mods found.</p>
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = filtered.map(mod => {
+        const loaders = Array.isArray(mod.loaders)
+          ? mod.loaders.join(", ")
+          : "";
+
+        const meta = [
+          mod.minecraft ? `Minecraft ${escapeHTML(mod.minecraft)}` : "",
+          loaders ? escapeHTML(loaders) : "",
+          mod.author ? `by ${escapeHTML(mod.author)}` : ""
+        ].filter(Boolean);
+
+        return `
+          <button
+            class="list-row"
+            type="button"
+            data-mod-id="${escapeHTML(mod.id)}"
+          >
+            <div>
+              <p class="mod-name">${escapeHTML(mod.title)}</p>
+
+              <p class="mod-description">
+                ${escapeHTML(mod.description || "No description available.")}
+              </p>
+
+              <div class="mod-meta">
+                ${meta.map((item, index) => `
+                  ${index ? '<span class="meta-dot"></span>' : ""}
+                  <span>${item}</span>
+                `).join("")}
+              </div>
+            </div>
+
+            <div class="status-cell">
+              ${renderStatus(mod.status)}
+            </div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("searchInput")
+      .addEventListener("input", renderMods);
+
+    document.getElementById("modList")
+      .addEventListener("click", event => {
+        const row = event.target.closest("[data-mod-id]");
+        if (!row) return;
+
+        openMod(row.dataset.modId);
+      });
+
+    /* ----------------------------------
+       Render detail page
+    ---------------------------------- */
+
+    function openMod(id, updateHistory = true) {
+      const mod = mods.find(item => item.id === id);
+      if (!mod) return;
+
+      currentMod = mod;
+
+      if (updateHistory) {
+        history.pushState(
+          { modId: id },
+          "",
+          `#mod/${encodeURIComponent(id)}`
+        );
+      }
+
+      document.getElementById("homePage").style.display = "none";
+
+      const detailPage = document.getElementById("detailPage");
+      detailPage.classList.add("visible");
+
+      renderDetail(mod);
+
+      window.scrollTo({
+        top: 0,
+        behavior: "instant"
+      });
+    }
+
+    function renderDetail(mod) {
+      const reviews = mod.reviews || {};
+      const links = mod.links || {};
+
+      const loaders = Array.isArray(mod.loaders)
+        ? mod.loaders
+        : [];
+
+      const reviewSections = REVIEW_SECTIONS.map(([key, title]) => `
+        <section class="review-block">
+          <h2>${title}</h2>
+          <div class="markdown">
+            ${renderMarkdown(reviews[key])}
+          </div>
+        </section>
+      `).join("");
+
+      const projectLinks = [
+        ["project", "Open project", "open_in_new"],
+        ["source", "Source code", "code"],
+        ["report", "Report an issue", "bug_report"]
+      ].map(([key, label, icon]) => {
+        const url = safeURL(links[key]);
+
+        if (!url) return "";
+
+        return `
+          <a
+            class="project-link"
+            href="${escapeHTML(url)}"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="icon">${icon}</span>
+            ${label}
+          </a>
+        `;
+      }).join("");
+
+      document.getElementById("detailContent").innerHTML = `
+        <div class="detail-heading">
+          <div class="detail-title-line">
+            <h1>${escapeHTML(mod.title)}</h1>
+            ${renderStatus(mod.status)}
+          </div>
+
+          <p class="detail-description">
+            ${escapeHTML(mod.description || "No description available.")}
+          </p>
+
+          <div class="detail-meta">
+            ${mod.author ? `
+              <span>
+                <span class="icon">person</span>
+                ${escapeHTML(mod.author)}
+              </span>
+            ` : ""}
+
+            ${mod.reviewed ? `
+              <span>
+                <span class="icon">fact_check</span>
+                Reviewed ${formatDate(mod.reviewed)}
+              </span>
+            ` : ""}
+
+            ${mod.updated ? `
+              <span>
+                <span class="icon">update</span>
+                Updated ${formatDate(mod.updated)}
+              </span>
+            ` : ""}
+          </div>
+        </div>
+
+        <section class="info-section">
+          <h2 class="section-title">Information</h2>
+
+          <table class="info-table">
+            <tbody>
+              <tr>
+                <th>Version</th>
+                <td>${escapeHTML(mod.version || "Not specified")}</td>
+              </tr>
+
+              <tr>
+                <th>Minecraft</th>
+                <td>${escapeHTML(mod.minecraft || "Not specified")}</td>
+              </tr>
+
+              <tr>
+                <th>Loaders</th>
+                <td>
+                  <div class="loader-list">
+                    ${loaders.length
+                      ? loaders.map(loader => `
+                        <span class="loader-tag">${escapeHTML(loader)}</span>
+                      `).join("")
+                      : "Not specified"
+                    }
+                  </div>
+                </td>
+              </tr>
+
+              <tr>
+                <th>Review status</th>
+                <td>${renderStatus(mod.status)}</td>
+              </tr>
+
+              <tr>
+                <th>Last updated</th>
+                <td>${formatDate(mod.updated)}</td>
+              </tr>
+
+              <tr>
+                <th>Last reviewed</th>
+                <td>${formatDate(mod.reviewed)}</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="reviews-section">
+          <h2 class="section-title">Technical review</h2>
+          ${reviewSections}
+        </section>
+
+        ${projectLinks.trim() ? `
+          <section class="links-section">
+            <h2 class="section-title">Project links</h2>
+            <div class="project-links">
+              ${projectLinks}
+            </div>
+          </section>
+        ` : ""}
+      `;
+    }
+
+    /* ----------------------------------
+       Navigation
+    ---------------------------------- */
+
+    function goHome(updateHistory = true) {
+      currentMod = null;
+
+      document.getElementById("detailPage")
+        .classList.remove("visible");
+
+      document.getElementById("homePage").style.display = "block";
+
+      if (updateHistory && window.location.hash) {
+        history.pushState({}, "", window.location.pathname);
+      }
+
+      window.scrollTo({
+        top: 0,
+        behavior: "instant"
+      });
+    }
+
+    document.getElementById("backButton")
+      .addEventListener("click", () => {
+        goHome();
+      });
+
+    document.getElementById("homeLink")
+      .addEventListener("click", event => {
+        event.preventDefault();
+        goHome();
+      });
+
+    window.addEventListener("popstate", () => {
+      if (window.location.hash.startsWith("#mod/")) {
+        const id = decodeURIComponent(
+          window.location.hash.slice(5)
+        );
+
+        openMod(id, false);
+      } else {
+        goHome(false);
+      }
+    });
+
+    /* ----------------------------------
+       Start
+    ---------------------------------- */
+
+    loadMods();
+  </script>
+</body>
+</html>
