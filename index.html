@@ -3,14 +3,15 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f6f8fa">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d1117">
   <title>Mod Audit — Minecraft Mod Reviews</title>
   <meta name="description" content="Independent technical reviews of Minecraft mods.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0" rel="stylesheet">
 
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
@@ -19,33 +20,34 @@
     :root {
       color-scheme: light;
       --bg: #ffffff;
-      --surface: #ffffff;
-      --surface-secondary: #f6f8fa;
-      --text: #1f2328;
-      --muted: #656d76;
+      --surface: #f6f8fa;
+      --surface-2: #eef1f4;
       --border: #d1d9e0;
-      --accent: #0969da;
-      --accent-hover: #0860ca;
-      --green: #1a7f37;
-      --red: #cf222e;
-      --header: #25292e;
-      --shadow: 0 8px 28px rgba(31,35,40,.12);
+      --text: #1f2328;
+      --muted: #59636e;
+      --accent: #2da44e;
+      --accent-hover: #2c974b;
+      --blue: #0969da;
+      --header: #0d1117;
+      --header-text: #f0f6fc;
+      --shadow: 0 8px 24px rgba(140,149,159,.16);
+      --radius: 10px;
     }
 
     [data-theme="dark"] {
       color-scheme: dark;
       --bg: #0d1117;
       --surface: #161b22;
-      --surface-secondary: #21262d;
+      --surface-2: #21262d;
+      --border: #30363d;
       --text: #e6edf3;
       --muted: #9198a1;
-      --border: #30363d;
-      --accent: #4493f8;
-      --accent-hover: #6aa6ff;
-      --green: #3fb950;
-      --red: #f85149;
-      --header: #161b22;
-      --shadow: 0 8px 28px rgba(0,0,0,.35);
+      --accent: #3fb950;
+      --accent-hover: #46c35a;
+      --blue: #58a6ff;
+      --header: #010409;
+      --header-text: #f0f6fc;
+      --shadow: 0 8px 24px rgba(0,0,0,.25);
     }
 
     * { box-sizing: border-box; }
@@ -57,367 +59,636 @@
       font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       font-size: 14px;
       line-height: 1.6;
+      transition: background .18s, color .18s;
     }
 
     button, input, select, textarea { font: inherit; }
     button { cursor: pointer; }
 
+    a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    a:hover { text-decoration: underline; }
+
+    .material-symbols-rounded {
+      font-size: 19px;
+      line-height: 1;
+      vertical-align: middle;
+      font-variation-settings: "FILL" 0;
+    }
+
     .topbar {
+      height: 64px;
       background: var(--header);
-      color: #fff;
-      border-bottom: 1px solid rgba(255,255,255,.12);
+      color: var(--header-text);
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid rgba(255,255,255,.1);
     }
 
     .topbar-inner {
-      max-width: 1180px;
-      min-height: 64px;
+      width: min(1200px, calc(100% - 40px));
       margin: auto;
-      padding: 0 24px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 20px;
+      gap: 25px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
       color: white;
-      text-decoration: none;
       font-size: 17px;
-      font-weight: 700;
-      letter-spacing: -.4px;
+      font-weight: 750;
+      letter-spacing: -.5px;
+      white-space: nowrap;
     }
+
+    .brand:hover { text-decoration: none; }
 
     .brand-icon {
-      width: 29px;
-      height: 29px;
+      width: 31px;
+      height: 31px;
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 8px;
       display: grid;
       place-items: center;
-      border: 1px solid #6e7681;
-      border-radius: 6px;
-      font-size: 16px;
-      font-weight: 700;
+      color: white;
     }
 
-    .header-actions {
+    .brand-icon .material-symbols-rounded { font-size: 20px; }
+
+    .nav {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 21px;
+      flex: 1;
     }
 
-    .header-link {
-      color: #d1d7e0;
-      text-decoration: none;
+    .nav a {
+      color: #c9d1d9;
       font-size: 13px;
+      font-weight: 500;
     }
 
-    .header-link:hover { color: white; }
+    .nav a:hover { color: white; text-decoration: none; }
 
-    .theme-button {
-      border: 1px solid #57606a;
-      background: transparent;
-      color: white;
-      border-radius: 6px;
-      padding: 6px 10px;
-      font-size: 12px;
-    }
-
-    .theme-button:hover { background: rgba(255,255,255,.1); }
-
-    .container {
-      max-width: 1180px;
-      margin: auto;
-      padding: 38px 24px 70px;
-    }
-
-    .intro {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 24px;
-      margin-bottom: 30px;
-    }
-
-    h1 {
-      margin: 0 0 8px;
-      font-size: 29px;
-      line-height: 1.25;
-      letter-spacing: -.8px;
-    }
-
-    .intro p {
-      max-width: 620px;
-      margin: 0;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      min-height: 36px;
-      padding: 7px 13px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      background: var(--surface);
-      color: var(--text);
-      font-weight: 600;
-      font-size: 13px;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-
-    .button:hover { background: var(--surface-secondary); }
-
-    .button-primary {
-      color: white;
-      background: #238636;
-      border-color: rgba(31,35,40,.15);
-    }
-
-    .button-primary:hover {
-      color: white;
-      background: #2ea043;
-    }
-
-    .toolbar {
+    .top-actions {
       display: flex;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .search {
-      width: 100%;
-      max-width: 420px;
-      height: 38px;
-      padding: 8px 12px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      background: var(--surface);
-      color: var(--text);
-      outline: none;
-    }
-
-    .search:focus, input:focus, select:focus, textarea:focus {
-      border-color: var(--accent);
-      outline: 2px solid color-mix(in srgb, var(--accent) 25%, transparent);
-    }
-
-    .count {
-      color: var(--muted);
-      font-size: 12px;
-      margin-left: auto;
-      white-space: nowrap;
-    }
-
-    .mod-list {
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      overflow: hidden;
-    }
-
-    .mod-card {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 20px;
-      padding: 19px 20px;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      cursor: pointer;
-    }
-
-    .mod-card:last-child { border-bottom: 0; }
-    .mod-card:hover { background: var(--surface-secondary); }
-
-    .mod-card h2 {
-      margin: 0 0 5px;
-      font-size: 15px;
-      font-weight: 600;
-    }
-
-    .mod-card p {
-      margin: 0 0 10px;
-      color: var(--muted);
-      font-size: 13px;
-      white-space: pre-line;
-    }
-
-    .mod-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px 13px;
-      color: var(--muted);
-      font-size: 11px;
-    }
-
-    .status {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 20px;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 11px;
-      white-space: nowrap;
-    }
-
-    .status.verified {
-      color: var(--green);
-      border-color: color-mix(in srgb, var(--green) 35%, var(--border));
-    }
-
-    .empty {
-      padding: 45px 20px;
-      text-align: center;
-      color: var(--muted);
-      background: var(--surface);
-    }
-
-    .detail {
-      display: none;
-      margin-top: 24px;
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      overflow: hidden;
-      background: var(--surface);
-    }
-
-    .detail-header {
-      padding: 20px;
-      border-bottom: 1px solid var(--border);
-      background: var(--surface-secondary);
-    }
-
-    .detail-header h2 {
-      margin: 0 0 5px;
-      font-size: 21px;
-    }
-
-    .detail-header p {
-      margin: 0;
-      color: var(--muted);
-      white-space: pre-line;
-    }
-
-    .detail-content { padding: 20px; }
-
-    .detail-section {
-      padding: 0 0 20px;
-      margin-bottom: 20px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .detail-section:last-child {
-      border-bottom: 0;
-      margin-bottom: 0;
-    }
-
-    .detail-section h3 {
-      margin: 0 0 12px;
-      font-size: 15px;
-    }
-
-    .markdown {
-      color: var(--text);
-      overflow-wrap: anywhere;
-    }
-
-    .markdown h3, .markdown h4 { margin-top: 20px; }
-    .markdown p { color: var(--muted); }
-    .markdown a { color: var(--accent); }
-    .markdown code {
-      padding: 2px 5px;
-      border-radius: 4px;
-      background: var(--surface-secondary);
-    }
-
-    .markdown pre {
-      overflow-x: auto;
-      padding: 12px;
-      border-radius: 6px;
-      background: var(--surface-secondary);
-    }
-
-    .detail-links {
-      display: flex;
-      flex-wrap: wrap;
       gap: 10px;
     }
 
-    .detail-links a {
-      color: var(--accent);
-      text-decoration: none;
-      font-size: 13px;
+    .theme-wrap { position: relative; }
+
+    .icon-button {
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 8px;
+      background: transparent;
+      color: white;
+      display: grid;
+      place-items: center;
     }
 
-    .detail-links a:hover { text-decoration: underline; }
+    .icon-button:hover { background: rgba(255,255,255,.1); }
 
-    .footer {
-      padding-top: 28px;
-      margin-top: 35px;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 12px;
-      text-align: center;
-    }
-
-    /* Modal */
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 20;
+    .theme-menu {
       display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: rgba(1,4,9,.62);
-    }
-
-    .modal-backdrop.open { display: flex; }
-
-    .modal {
-      width: 100%;
-      max-width: 570px;
-      max-height: 90vh;
-      overflow-y: auto;
+      position: absolute;
+      right: 0;
+      top: 44px;
+      z-index: 20;
+      width: 155px;
+      padding: 5px;
       border: 1px solid var(--border);
       border-radius: 9px;
       background: var(--surface);
       box-shadow: var(--shadow);
     }
 
-    .modal-header {
+    .theme-menu.open { display: block; }
+
+    .theme-option {
       display: flex;
       align-items: center;
+      gap: 9px;
+      width: 100%;
+      padding: 9px 10px;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text);
+      text-align: left;
+      font-size: 13px;
+    }
+
+    .theme-option:hover { background: var(--surface-2); }
+
+    .container {
+      width: min(1100px, calc(100% - 40px));
+      margin: auto;
+    }
+
+    .hero {
+      padding: 54px 0 38px;
+      border-bottom: 1px solid var(--border);
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(45,164,78,.09), transparent 65%),
+        var(--bg);
+    }
+
+    .hero-content { max-width: 760px; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--accent);
+      font-weight: 650;
+      font-size: 12px;
+      margin-bottom: 13px;
+    }
+
+    .eyebrow .material-symbols-rounded { font-size: 17px; }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(32px, 5vw, 46px);
+      line-height: 1.12;
+      letter-spacing: -1.8px;
+      font-weight: 800;
+    }
+
+    .hero-description {
+      max-width: 630px;
+      margin: 16px 0 24px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 11px;
+    }
+
+    .button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      min-height: 37px;
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background .15s, border-color .15s;
+    }
+
+    .button:hover {
+      background: var(--surface-2);
+      text-decoration: none;
+    }
+
+    .button-primary {
+      background: #238636;
+      color: white;
+      border-color: rgba(240,246,252,.1);
+    }
+
+    .button-primary:hover {
+      background: #2ea043;
+      color: white;
+    }
+
+    .button:disabled {
+      opacity: .55;
+      cursor: not-allowed;
+    }
+
+    .main { padding: 31px 0 70px; }
+
+    .section-heading {
+      display: flex;
       justify-content: space-between;
-      padding: 17px 20px;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 17px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: -.5px;
+    }
+
+    .count {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 17px;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+    }
+
+    .search-wrap .material-symbols-rounded {
+      position: absolute;
+      top: 50%;
+      left: 12px;
+      transform: translateY(-50%);
+      color: var(--muted);
+    }
+
+    .search {
+      width: 100%;
+      height: 39px;
+      padding: 0 13px 0 39px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--bg);
+      color: var(--text);
+      outline: none;
+    }
+
+    .search:focus, input:focus, select:focus, textarea:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(9,105,218,.13);
+      outline: none;
+    }
+
+    .filter {
+      height: 39px;
+      min-width: 145px;
+      padding: 0 12px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .mod-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 13px;
+    }
+
+    .mod-card {
+      min-width: 0;
+      padding: 17px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--bg);
+      transition: border-color .15s, transform .15s;
+    }
+
+    .mod-card:hover {
+      border-color: var(--muted);
+      transform: translateY(-1px);
+    }
+
+    .mod-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .mod-name {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -.3px;
+    }
+
+    .mod-name button {
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--blue);
+      font-size: inherit;
+      font-weight: inherit;
+      text-align: left;
+    }
+
+    .mod-name button:hover { text-decoration: underline; }
+
+    .mod-author {
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .mod-description {
+      margin: 13px 0 15px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 550;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border: 1px solid rgba(46,160,67,.35);
+      border-radius: 20px;
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 650;
+      white-space: nowrap;
+    }
+
+    .status .material-symbols-rounded { font-size: 14px; }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .card-footer small {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .text-button {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    .text-button:hover { text-decoration: underline; }
+
+    .empty {
+      grid-column: 1 / -1;
+      padding: 45px 20px;
+      border: 1px dashed var(--border);
+      border-radius: 9px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .empty .material-symbols-rounded {
+      display: block;
+      margin-bottom: 9px;
+      font-size: 30px;
+    }
+
+    .detail { display: none; padding: 28px 0 70px; }
+    .detail.active { display: block; }
+    .home.hidden { display: none; }
+
+    .back-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 23px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .detail-header {
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .detail-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    .detail-title {
+      margin: 0;
+      font-size: 31px;
+      letter-spacing: -1px;
+      line-height: 1.2;
+    }
+
+    .detail-description {
+      max-width: 750px;
+      margin: 10px 0 15px;
+      color: var(--muted);
+      font-size: 14px;
+      white-space: pre-line;
+    }
+
+    .detail-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 17px;
+    }
+
+    .detail-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 260px;
+      gap: 35px;
+      margin-top: 25px;
+    }
+
+    .review-content h2 {
+      margin: 28px 0 12px;
+      padding-bottom: 9px;
+      border-bottom: 1px solid var(--border);
+      font-size: 19px;
+      letter-spacing: -.4px;
+    }
+
+    .review-content h2:first-child { margin-top: 0; }
+
+    .review-content h3 {
+      margin: 20px 0 8px;
+      font-size: 15px;
+    }
+
+    .review-content p {
+      margin: 10px 0;
+      color: var(--text);
+      overflow-wrap: anywhere;
+    }
+
+    .review-content ul, .review-content ol {
+      padding-left: 22px;
+    }
+
+    .review-content li { margin: 5px 0; }
+
+    .review-content code {
+      padding: 2px 5px;
+      border-radius: 4px;
+      background: var(--surface-2);
+      font-size: 12px;
+    }
+
+    .review-content pre {
+      overflow-x: auto;
+      padding: 13px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--surface);
+    }
+
+    .review-content pre code { padding: 0; background: none; }
+
+    .review-content blockquote {
+      margin: 12px 0;
+      padding: 3px 14px;
+      border-left: 3px solid var(--border);
+      color: var(--muted);
+    }
+
+    .sidebar-box {
+      align-self: start;
+      padding: 15px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+
+    .sidebar-box h3 {
+      margin: 0 0 13px;
+      font-size: 14px;
+    }
+
+    .metadata-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+    }
+
+    .metadata-row:last-child { border-bottom: 0; }
+    .metadata-label { color: var(--muted); }
+    .metadata-value { text-align: right; font-weight: 600; }
+
+    .not-reviewed {
+      padding: 13px;
+      border: 1px dashed var(--border);
+      border-radius: 7px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    footer {
+      padding: 24px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    /* Modal */
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(1,4,9,.65);
+      backdrop-filter: blur(3px);
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: min(570px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg);
+      box-shadow: 0 20px 70px rgba(0,0,0,.3);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 21px;
       border-bottom: 1px solid var(--border);
     }
 
     .modal-header h2 {
       margin: 0;
-      font-size: 17px;
+      font-size: 18px;
+      letter-spacing: -.4px;
     }
 
     .close-button {
-      width: 30px;
-      height: 30px;
+      width: 32px;
+      height: 32px;
       border: 0;
-      border-radius: 5px;
+      border-radius: 6px;
       background: transparent;
       color: var(--muted);
-      font-size: 21px;
+      display: grid;
+      place-items: center;
     }
 
-    .close-button:hover { background: var(--surface-secondary); }
+    .close-button:hover { background: var(--surface-2); }
 
-    .modal-body { padding: 20px; }
+    .modal-body { padding: 20px 21px 22px; }
 
     .form-intro {
       margin: 0 0 17px;
@@ -428,27 +699,25 @@
     .form-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 14px;
+      gap: 13px;
     }
 
-    .field { margin-bottom: 14px; }
+    .field { min-width: 0; }
     .field.full { grid-column: 1 / -1; }
 
     .field label {
       display: block;
-      margin-bottom: 5px;
+      margin-bottom: 6px;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 650;
     }
-
-    .required { color: var(--red); }
 
     .field input, .field select, .field textarea {
       width: 100%;
-      min-height: 37px;
-      padding: 8px 10px;
+      min-height: 38px;
+      padding: 9px 10px;
       border: 1px solid var(--border);
-      border-radius: 6px;
+      border-radius: 7px;
       background: var(--bg);
       color: var(--text);
       font-size: 13px;
@@ -459,97 +728,104 @@
       resize: vertical;
     }
 
-    .request-note {
-      margin: 4px 0 17px;
+    .form-note {
+      margin: 15px 0;
       padding: 11px 12px;
       border: 1px solid var(--border);
-      border-radius: 6px;
-      background: var(--surface-secondary);
+      border-radius: 7px;
+      background: var(--surface);
       color: var(--muted);
       font-size: 12px;
     }
 
-    .request-note strong { color: var(--text); }
+    .form-note strong { color: var(--text); }
 
     .form-error {
       display: none;
       margin: 12px 0;
       padding: 10px 12px;
-      border: 1px solid color-mix(in srgb, var(--red) 40%, var(--border));
-      border-radius: 6px;
-      color: var(--red);
+      border: 1px solid #cf222e66;
+      border-radius: 7px;
+      background: rgba(207,34,46,.07);
+      color: #cf222e;
       font-size: 12px;
     }
 
     .form-error.visible { display: block; }
 
-    .cooldown {
-      display: none;
-      margin: 12px 0;
-      padding: 12px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      background: var(--surface-secondary);
-      font-size: 12px;
-    }
-
-    .cooldown.visible { display: block; }
-    .cooldown strong { display: block; margin-bottom: 4px; }
-
     .form-actions {
       display: flex;
       justify-content: flex-end;
       gap: 9px;
-      padding-top: 15px;
-      border-top: 1px solid var(--border);
+      margin-top: 17px;
     }
 
     .success-screen {
       display: none;
-      padding: 38px 25px;
+      padding: 36px 24px;
       text-align: center;
     }
 
+    .success-screen.visible { display: block; }
+    .request-form.hidden { display: none; }
+
     .success-icon {
-      width: 45px;
-      height: 45px;
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 15px;
       display: grid;
       place-items: center;
-      margin: 0 auto 15px;
       border-radius: 50%;
-      background: color-mix(in srgb, var(--green) 13%, transparent);
-      color: var(--green);
-      font-size: 23px;
+      background: rgba(46,160,67,.12);
+      color: var(--accent);
     }
 
-    .success-screen h2 { margin: 0 0 8px; }
+    .success-icon .material-symbols-rounded { font-size: 30px; }
+
+    .success-screen h3 {
+      margin: 0 0 8px;
+      font-size: 21px;
+    }
+
     .success-screen p {
-      max-width: 390px;
+      max-width: 370px;
       margin: 0 auto 20px;
       color: var(--muted);
       font-size: 13px;
     }
 
-    .hidden-honeypot {
-      position: absolute;
-      left: -9999px;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
+    .cooldown-message {
+      display: none;
+      margin-top: 13px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12px;
+      text-align: left;
     }
 
-    @media (max-width: 650px) {
-      .topbar-inner { padding: 0 16px; }
-      .container { padding: 28px 16px 50px; }
-      .intro { flex-direction: column; }
-      .intro .button { width: 100%; }
-      .toolbar { align-items: stretch; flex-direction: column; }
-      .search { max-width: none; }
-      .count { margin-left: 0; }
+    .cooldown-message.visible { display: block; }
+
+    @media (max-width: 760px) {
+      .nav { display: none; }
+      .mod-list { grid-template-columns: 1fr; }
+      .detail-layout { grid-template-columns: 1fr; }
+      .detail-title-row { flex-direction: column; }
+      .sidebar-box { order: -1; }
+    }
+
+    @media (max-width: 520px) {
+      .container, .topbar-inner { width: calc(100% - 28px); }
+      .topbar { height: 58px; }
+      .hero { padding: 39px 0 30px; }
+      h1 { font-size: 34px; }
+      .toolbar { flex-direction: column; align-items: stretch; }
+      .filter { width: 100%; }
       .form-grid { grid-template-columns: 1fr; }
       .field.full { grid-column: auto; }
-      .mod-card { padding: 15px; }
-      .header-link { display: none; }
+      .detail-title { font-size: 27px; }
     }
   </style>
 </head>
@@ -557,89 +833,152 @@
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="#" aria-label="Mod Audit home">
-        <span class="brand-icon">M</span>
-        <span>Mod Audit</span>
+      <a class="brand" href="#" id="homeBrand">
+        <span class="brand-icon">
+          <span class="material-symbols-rounded">fact_check</span>
+        </span>
+        Mod Audit
       </a>
 
-      <div class="header-actions">
-        <a class="header-link" href="#reviews">Reviews</a>
-        <a class="header-link" href="#about">About</a>
-        <button class="theme-button" id="themeButton" type="button">☾ Theme</button>
+      <nav class="nav">
+        <a href="#" id="modsNav">Mods</a>
+        <a href="#" id="aboutNav">About</a>
+      </nav>
+
+      <div class="top-actions">
+        <button class="button button-primary" id="headerRequest">
+          <span class="material-symbols-rounded">add</span>
+          Request a Review
+        </button>
+
+        <div class="theme-wrap">
+          <button class="icon-button" id="themeButton" aria-label="Change theme">
+            <span class="material-symbols-rounded" id="themeIcon">computer</span>
+          </button>
+
+          <div class="theme-menu" id="themeMenu">
+            <button class="theme-option" data-theme-choice="light">
+              <span class="material-symbols-rounded">light_mode</span> Light
+            </button>
+            <button class="theme-option" data-theme-choice="dark">
+              <span class="material-symbols-rounded">dark_mode</span> Dark
+            </button>
+            <button class="theme-option" data-theme-choice="system">
+              <span class="material-symbols-rounded">computer</span> System
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   </header>
 
-  <main class="container">
-    <section class="intro">
-      <div>
-        <h1>Minecraft Mod Reviews</h1>
-        <p>
-          Independent technical reviews of Minecraft mods.
-          Explore compatibility, performance, stability, security and code quality.
-        </p>
-      </div>
+  <div class="home" id="homePage">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <div class="eyebrow">
+            <span class="material-symbols-rounded">verified</span>
+            INDEPENDENT MINECRAFT MOD REVIEWS
+          </div>
 
-      <button class="button button-primary" id="openRequest" type="button">
-        + Request a Review
-      </button>
+          <h1>Know what you're installing.</h1>
+
+          <p class="hero-description">
+            Technical reviews of Minecraft mods.
+            Explore compatibility, performance, stability, security and more
+            before adding a mod to your game.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#mods" class="button button-primary">
+              Explore reviews
+              <span class="material-symbols-rounded">arrow_forward</span>
+            </a>
+
+            <button class="button" id="heroRequest">
+              <span class="material-symbols-rounded">rate_review</span>
+              Submit a mod
+            </button>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section id="reviews">
+    <main class="main container" id="mods">
+      <div class="section-heading">
+        <h2>Mod reviews</h2>
+        <span class="count" id="modCount">Loading...</span>
+      </div>
+
       <div class="toolbar">
-        <input
-          class="search"
-          id="searchInput"
-          type="search"
-          placeholder="Search mods..."
-          aria-label="Search mods"
-        >
-        <span class="count" id="modCount">Loading reviews...</span>
+        <div class="search-wrap">
+          <span class="material-symbols-rounded">search</span>
+          <input
+            class="search"
+            id="searchInput"
+            type="search"
+            placeholder="Search mods, authors or descriptions..."
+            autocomplete="off"
+          >
+        </div>
+
+        <select class="filter" id="loaderFilter" aria-label="Filter by loader">
+          <option value="">All loaders</option>
+          <option value="fabric">Fabric</option>
+          <option value="forge">Forge</option>
+          <option value="neoforge">NeoForge</option>
+          <option value="quilt">Quilt</option>
+        </select>
       </div>
 
       <div class="mod-list" id="modList">
         <div class="empty">Loading reviews...</div>
       </div>
+    </main>
+  </div>
 
-      <section class="detail" id="modDetail" aria-live="polite">
-        <div class="detail-header">
-          <h2 id="detailTitle"></h2>
-          <p id="detailDescription"></p>
-        </div>
-        <div class="detail-content" id="detailContent"></div>
-      </section>
-    </section>
+  <main class="detail container" id="detailPage">
+    <button class="back-button" id="backButton">
+      <span class="material-symbols-rounded">arrow_back</span>
+      Back to reviews
+    </button>
 
-    <footer class="footer" id="about">
-      Mod Audit is an independent review project. Reviews are based on the
-      stated test environment and do not guarantee that a mod is completely safe.
-    </footer>
+    <div id="detailContent"></div>
   </main>
 
+  <footer>
+    <div class="container footer-inner">
+      <span>Mod Audit — Independent Minecraft mod reviews.</span>
+      <span>Not affiliated with Mojang or Microsoft.</span>
+    </div>
+  </footer>
+
   <!-- Request modal -->
-  <div class="modal-backdrop" id="requestModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal">
+  <div class="modal-backdrop" id="requestModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modal-header">
         <h2 id="modalTitle">Request a Review</h2>
-        <button class="close-button" id="closeRequest" type="button" aria-label="Close">×</button>
+        <button class="close-button" id="closeModal" aria-label="Close">
+          <span class="material-symbols-rounded">close</span>
+        </button>
       </div>
 
-      <div class="modal-body" id="requestFormArea">
-        <p class="form-intro">
-          Submit your Minecraft mod for an independent technical review.
-          Please provide accurate project information.
-        </p>
+      <div class="modal-body">
+        <form class="request-form" id="requestForm">
+          <p class="form-intro">
+            Submit a Minecraft mod for an independent technical review.
+            Please provide accurate project information.
+          </p>
 
-        <form id="requestForm">
           <div class="form-grid">
             <div class="field full">
-              <label for="modName">Mod name <span class="required">*</span></label>
-              <input id="modName" name="mod_name" type="text" maxlength="100" required>
+              <label for="modName">Mod name *</label>
+              <input id="modName" name="mod_name" required maxlength="100" placeholder="e.g. Sodium">
             </div>
 
             <div class="field full">
-              <label for="projectUrl">Project URL <span class="required">*</span></label>
-              <input id="projectUrl" name="project_url" type="url" placeholder="https://modrinth.com/mod/..." required>
+              <label for="projectUrl">Project URL *</label>
+              <input id="projectUrl" name="project_url" type="url" required placeholder="https://modrinth.com/mod/...">
             </div>
 
             <div class="field full">
@@ -648,23 +987,25 @@
             </div>
 
             <div class="field">
-              <label for="minecraftVersion">Minecraft version <span class="required">*</span></label>
-              <input id="minecraftVersion" name="minecraft_version" type="text" placeholder="26.3" maxlength="30" required>
+              <label for="minecraftVersion">Minecraft version *</label>
+              <input id="minecraftVersion" name="minecraft_version" required placeholder="e.g. 26.3">
             </div>
 
             <div class="field">
-              <label for="loader">Mod loader</label>
-              <select id="loader" name="mod_loader">
-                <option value="Fabric">Fabric</option>
-                <option value="Forge">Forge</option>
-                <option value="NeoForge">NeoForge</option>
-                <option value="Quilt">Quilt</option>
-                <option value="Other">Other</option>
+              <label for="modLoader">Mod loader *</label>
+              <select id="modLoader" name="mod_loader" required>
+                <option value="">Select loader</option>
+                <option>Fabric</option>
+                <option>Forge</option>
+                <option>NeoForge</option>
+                <option>Quilt</option>
+                <option>Multiple loaders</option>
+                <option>Other</option>
               </select>
             </div>
 
             <div class="field full">
-              <label for="reviewType">Review type <span class="required">*</span></label>
+              <label for="reviewType">Review type *</label>
               <select id="reviewType" name="review_type" required>
                 <option value="Full Technical Review">Full Technical Review</option>
                 <option value="General Review">General Review</option>
@@ -676,101 +1017,498 @@
             </div>
 
             <div class="field full">
-              <label for="email">Contact email (optional)</label>
-              <input id="email" name="email" type="email" placeholder="you@example.com">
+              <label for="contactEmail">Contact email (optional)</label>
+              <input id="contactEmail" name="contact_email" type="email" placeholder="you@example.com">
             </div>
 
             <div class="field full">
               <label for="additionalInfo">Additional information</label>
-              <textarea id="additionalInfo" name="additional_information" maxlength="2000" placeholder="Anything we should know about this mod?"></textarea>
+              <textarea id="additionalInfo" name="additional_information" maxlength="1500" placeholder="Anything we should know about this mod?"></textarea>
             </div>
           </div>
 
-          <!-- Honeypot field for basic spam filtering -->
-          <div class="hidden-honeypot" aria-hidden="true">
-            <label for="botcheck">Leave this field empty</label>
-            <input id="botcheck" name="botcheck" type="text" tabindex="-1" autocomplete="off">
-          </div>
-
-          <div class="request-note">
-            <strong>Estimated review time: 24–72 hours.</strong>
-            <br>
-            Processing time may vary depending on the complexity of the mod,
-            source-code availability and current request volume.
-          </div>
-
-          <div class="cooldown" id="cooldownMessage" aria-live="polite">
-            <strong>Request limit reached</strong>
-            You have already submitted a request from this browser.
-            Please wait before submitting another one.
-            <div id="countdownText"></div>
+          <div class="form-note">
+            <strong>Estimated review time: 24–72 hours.</strong><br>
+            This is an estimate, not a guaranteed deadline. Complex projects or unavailable source code may take longer.
+            Security reviews are assessments, not guarantees that software is completely safe.
           </div>
 
           <div class="form-error" id="formError" role="alert"></div>
 
+          <div class="cooldown-message" id="cooldownMessage">
+            You have already submitted a request from this browser.
+            Please wait before submitting another one.
+            <br><strong id="cooldownTimer"></strong>
+          </div>
+
           <div class="form-actions">
-            <button class="button" id="cancelRequest" type="button">Cancel</button>
-            <button class="button button-primary" id="submitRequest" type="submit">
-              Submit Request
+            <button type="button" class="button" id="cancelRequest">Cancel</button>
+            <button type="submit" class="button button-primary" id="submitRequest">
+              Submit request
+              <span class="material-symbols-rounded">arrow_forward</span>
             </button>
           </div>
         </form>
-      </div>
 
-      <div class="success-screen" id="successScreen">
-        <div class="success-icon">✓</div>
-        <h2>Thank You!</h2>
-        <p>
-          Your review request has been submitted successfully.
-          We will consider it for review. The estimated processing time is
-          24–72 hours, depending on complexity and availability.
-        </p>
-        <button class="button button-primary" id="finishRequest" type="button">Done</button>
+        <div class="success-screen" id="successScreen">
+          <div class="success-icon">
+            <span class="material-symbols-rounded">check</span>
+          </div>
+          <h3>Thank you!</h3>
+          <p>
+            Your review request has been submitted successfully.
+            We will review the information and consider the mod for a future audit.
+          </p>
+          <button class="button button-primary" id="successClose">Close</button>
+        </div>
       </div>
     </div>
   </div>
 
   <script>
-    /* --------------------------------------------------
-       WEB3FORMS CONFIGURATION
-    -------------------------------------------------- */
+    /* -------------------------------------------------------
+       CONFIGURATION
+    ------------------------------------------------------- */
 
-    const WEB3FORMS_ACCESS_KEY = "6412426a-9352-4ca7-be1a-2f910ab17b48";
+    const MODS_FILE = "./data/mods.json";
+
+    // Web3Forms configuration
     const REQUEST_ENDPOINT = "https://api.web3forms.com/submit";
+    const WEB3FORMS_ACCESS_KEY = "6412426a-9352-4ca7-be1a-2f910ab17b48";
 
-    /* --------------------------------------------------
-       REQUEST COOLDOWN
-       This limit is stored in the visitor's browser.
-    -------------------------------------------------- */
-
+    // One request every 24 hours per browser
     const COOLDOWN_KEY = "mod-audit-last-request";
-    const COOLDOWN_DURATION = 24 * 60 * 60 * 1000;
+    const COOLDOWN_MS = 24 * 60 * 60 * 1000;
 
-    const requestModal = document.getElementById("requestModal");
-    const requestForm = document.getElementById("requestForm");
-    const requestFormArea = document.getElementById("requestFormArea");
-    const successScreen = document.getElementById("successScreen");
-    const submitButton = document.getElementById("submitRequest");
-    const formError = document.getElementById("formError");
-    const cooldownMessage = document.getElementById("cooldownMessage");
-    const countdownText = document.getElementById("countdownText");
+    /* -------------------------------------------------------
+       HELPERS
+    ------------------------------------------------------- */
 
-    function getRemainingCooldown() {
+    const $ = (selector) => document.querySelector(selector);
+
+    let mods = [];
+    let currentMod = null;
+    let cooldownInterval = null;
+
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      })[character]);
+    }
+
+    function normalizeLoaders(value) {
+      if (Array.isArray(value)) return value;
+      if (typeof value === "string") {
+        return value.split(",").map(item => item.trim()).filter(Boolean);
+      }
+      return [];
+    }
+
+    function safeURL(value) {
+      if (!value) return "";
       try {
-        const lastRequest = Number(localStorage.getItem(COOLDOWN_KEY) || 0);
-
-        if (!Number.isFinite(lastRequest) || lastRequest <= 0) {
-          return 0;
-        }
-
-        return Math.max(0, COOLDOWN_DURATION - (Date.now() - lastRequest));
+        const url = new URL(value);
+        return ["https:", "http:"].includes(url.protocol) ? url.href : "";
       } catch {
-        return 0;
+        return "";
       }
     }
 
-    function formatRemainingTime(milliseconds) {
-      const totalSeconds = Math.ceil(milliseconds / 1000);
+    function renderMarkdown(value) {
+      if (!value) return "";
+      const html = marked.parse(String(value));
+      return DOMPurify.sanitize(html);
+    }
+
+    function getStatusIcon(status) {
+      const normalized = String(status || "").toLowerCase();
+      if (normalized === "verified") return "verified";
+      if (normalized === "in review") return "pending";
+      if (normalized === "issues found") return "warning";
+      return "info";
+    }
+
+    function getStatusHTML(status) {
+      const label = status || "Not reviewed";
+      return `
+        <span class="status">
+          <span class="material-symbols-rounded">${getStatusIcon(label)}</span>
+          ${escapeHTML(label)}
+        </span>
+      `;
+    }
+
+    /* -------------------------------------------------------
+       THEME
+    ------------------------------------------------------- */
+
+    const themeButton = $("#themeButton");
+    const themeMenu = $("#themeMenu");
+    const themeIcon = $("#themeIcon");
+    const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+
+    function applyTheme(theme) {
+      const actualTheme = theme === "system"
+        ? (systemTheme.matches ? "dark" : "light")
+        : theme;
+
+      document.documentElement.dataset.theme = actualTheme;
+      localStorage.setItem("mod-audit-theme-choice", theme);
+
+      themeIcon.textContent = theme === "system"
+        ? "computer"
+        : theme === "dark"
+          ? "dark_mode"
+          : "light_mode";
+    }
+
+    applyTheme(localStorage.getItem("mod-audit-theme-choice") || "system");
+
+    themeButton.addEventListener("click", () => {
+      themeMenu.classList.toggle("open");
+    });
+
+    document.querySelectorAll("[data-theme-choice]").forEach(button => {
+      button.addEventListener("click", () => {
+        applyTheme(button.dataset.themeChoice);
+        themeMenu.classList.remove("open");
+      });
+    });
+
+    systemTheme.addEventListener("change", () => {
+      if ((localStorage.getItem("mod-audit-theme-choice") || "system") === "system") {
+        applyTheme("system");
+      }
+    });
+
+    document.addEventListener("click", event => {
+      if (!event.target.closest(".theme-wrap")) {
+        themeMenu.classList.remove("open");
+      }
+    });
+
+    /* -------------------------------------------------------
+       LOAD MODS
+    ------------------------------------------------------- */
+
+    async function loadMods() {
+      const list = $("#modList");
+
+      try {
+        const response = await fetch(MODS_FILE, { cache: "no-store" });
+
+        if (!response.ok) {
+          throw new Error(`Could not load mods.json (${response.status})`);
+        }
+
+        const data = await response.json();
+
+        if (!Array.isArray(data)) {
+          throw new Error("mods.json must contain a JSON array.");
+        }
+
+        mods = data;
+        renderMods();
+      } catch (error) {
+        console.error(error);
+        list.innerHTML = `
+          <div class="empty">
+            <span class="material-symbols-rounded">error</span>
+            Could not load mod reviews.<br>
+            Check that <code>data/mods.json</code> exists and contains valid JSON.
+          </div>
+        `;
+        $("#modCount").textContent = "Unavailable";
+      }
+    }
+
+    /* -------------------------------------------------------
+       MOD LIST
+    ------------------------------------------------------- */
+
+    function renderMods() {
+      const query = $("#searchInput").value.trim().toLowerCase();
+      const loader = $("#loaderFilter").value.toLowerCase();
+
+      const filtered = mods.filter(mod => {
+        const loaders = normalizeLoaders(mod.loaders);
+
+        const searchable = [
+          mod.name,
+          mod.title,
+          mod.description,
+          mod.author,
+          ...loaders
+        ].join(" ").toLowerCase();
+
+        const matchesSearch = searchable.includes(query);
+        const matchesLoader = !loader || loaders.some(
+          item => item.toLowerCase() === loader
+        );
+
+        return matchesSearch && matchesLoader;
+      });
+
+      $("#modCount").textContent =
+        `${filtered.length} ${filtered.length === 1 ? "review" : "reviews"}`;
+
+      if (!filtered.length) {
+        $("#modList").innerHTML = `
+          <div class="empty">
+            <span class="material-symbols-rounded">search_off</span>
+            No mods found.
+          </div>
+        `;
+        return;
+      }
+
+      $("#modList").innerHTML = filtered.map(mod => {
+        const name = mod.name || mod.title || "Unnamed mod";
+        const loaders = normalizeLoaders(mod.loaders);
+
+        return `
+          <article class="mod-card">
+            <div class="mod-card-top">
+              <div>
+                <h3 class="mod-name">
+                  <button data-open-mod="${escapeHTML(mod.id)}">${escapeHTML(name)}</button>
+                </h3>
+                <div class="mod-author">
+                  by ${escapeHTML(mod.author || "Unknown author")}
+                </div>
+              </div>
+              ${getStatusHTML(mod.status)}
+            </div>
+
+            <p class="mod-description">
+              ${escapeHTML(mod.description || "No description provided.")}
+            </p>
+
+            <div class="tags">
+              ${loaders.map(item => `<span class="tag">${escapeHTML(item)}</span>`).join("")}
+              ${mod.minecraft ? `<span class="tag">Minecraft ${escapeHTML(mod.minecraft)}</span>` : ""}
+            </div>
+
+            <div class="card-footer">
+              <small>
+                ${mod.reviewed ? `Reviewed ${escapeHTML(mod.reviewed)}` : "Review date unavailable"}
+              </small>
+              <button class="text-button" data-open-mod="${escapeHTML(mod.id)}">
+                View review →
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      document.querySelectorAll("[data-open-mod]").forEach(button => {
+        button.addEventListener("click", () => {
+          openMod(button.dataset.openMod);
+        });
+      });
+    }
+
+    $("#searchInput").addEventListener("input", renderMods);
+    $("#loaderFilter").addEventListener("change", renderMods);
+
+    /* -------------------------------------------------------
+       MOD DETAIL
+    ------------------------------------------------------- */
+
+    const reviewSections = [
+      ["compatibility", "Compatibility"],
+      ["performance", "Performance"],
+      ["stability", "Stability"],
+      ["security", "Security"],
+      ["code_quality", "Code Quality"],
+      ["documentation", "Documentation"],
+      ["maintenance", "Maintenance"]
+    ];
+
+    function makeLink(label, url, icon) {
+      const safe = safeURL(url);
+      if (!safe) return "";
+
+      return `
+        <a class="button" href="${escapeHTML(safe)}" target="_blank" rel="noopener noreferrer">
+          <span class="material-symbols-rounded">${icon}</span>
+          ${label}
+          <span class="material-symbols-rounded">open_in_new</span>
+        </a>
+      `;
+    }
+
+    function openMod(id) {
+      const mod = mods.find(item => String(item.id) === String(id));
+      if (!mod) return;
+
+      currentMod = mod;
+
+      const name = mod.name || mod.title || "Unnamed mod";
+      const loaders = normalizeLoaders(mod.loaders);
+
+      const sections = reviewSections.map(([key, title]) => {
+        const content = mod[key];
+
+        if (!content) {
+          return `
+            <h2>${title}</h2>
+            <div class="not-reviewed">This section has not been reviewed yet.</div>
+          `;
+        }
+
+        return `
+          <h2>${title}</h2>
+          <div class="review-content">${renderMarkdown(content)}</div>
+        `;
+      }).join("");
+
+      $("#detailContent").innerHTML = `
+        <div class="detail-header">
+          <div class="detail-title-row">
+            <div>
+              <h1 class="detail-title">${escapeHTML(name)}</h1>
+              <p class="detail-description">${escapeHTML(mod.description || "")}</p>
+              <div class="tags">
+                ${loaders.map(item => `<span class="tag">${escapeHTML(item)}</span>`).join("")}
+                ${mod.minecraft ? `<span class="tag">Minecraft ${escapeHTML(mod.minecraft)}</span>` : ""}
+              </div>
+            </div>
+            ${getStatusHTML(mod.status)}
+          </div>
+
+          <div class="detail-links">
+            ${makeLink("Project page", mod.project_url || mod.project, "open_in_new")}
+            ${makeLink("Source code", mod.source_url || mod.source, "code")}
+            ${makeLink("Report an issue", mod.report_url || mod.report, "bug_report")}
+          </div>
+        </div>
+
+        <div class="detail-layout">
+          <div class="review-content">
+            ${sections}
+          </div>
+
+          <aside class="sidebar-box">
+            <h3>Mod information</h3>
+
+            <div class="metadata-row">
+              <span class="metadata-label">Author</span>
+              <span class="metadata-value">${escapeHTML(mod.author || "Unknown")}</span>
+            </div>
+
+            <div class="metadata-row">
+              <span class="metadata-label">Version</span>
+              <span class="metadata-value">${escapeHTML(mod.version || "Unknown")}</span>
+            </div>
+
+            <div class="metadata-row">
+              <span class="metadata-label">Minecraft</span>
+              <span class="metadata-value">${escapeHTML(mod.minecraft || "Unknown")}</span>
+            </div>
+
+            <div class="metadata-row">
+              <span class="metadata-label">Loaders</span>
+              <span class="metadata-value">${escapeHTML(loaders.join(", ") || "Unknown")}</span>
+            </div>
+
+            <div class="metadata-row">
+              <span class="metadata-label">Last updated</span>
+              <span class="metadata-value">${escapeHTML(mod.updated || "Unknown")}</span>
+            </div>
+
+            <div class="metadata-row">
+              <span class="metadata-label">Reviewed</span>
+              <span class="metadata-value">${escapeHTML(mod.reviewed || "Unknown")}</span>
+            </div>
+
+            <div class="metadata-row">
+              <span class="metadata-label">Status</span>
+              <span class="metadata-value">${escapeHTML(mod.status || "Not reviewed")}</span>
+            </div>
+          </aside>
+        </div>
+      `;
+
+      $("#homePage").classList.add("hidden");
+      $("#detailPage").classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      history.replaceState(null, "", `#${encodeURIComponent(id)}`);
+    }
+
+    function goHome() {
+      $("#detailPage").classList.remove("active");
+      $("#homePage").classList.remove("hidden");
+      history.replaceState(null, "", location.pathname + location.search);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    $("#backButton").addEventListener("click", goHome);
+    $("#homeBrand").addEventListener("click", event => {
+      event.preventDefault();
+      goHome();
+    });
+    $("#modsNav").addEventListener("click", event => {
+      event.preventDefault();
+      goHome();
+      document.querySelector("#mods").scrollIntoView({ behavior: "smooth" });
+    });
+    $("#aboutNav").addEventListener("click", event => {
+      event.preventDefault();
+      alert("Mod Audit provides independent technical reviews of Minecraft mods. Reviews are assessments, not guarantees of safety or compatibility.");
+    });
+
+    /* -------------------------------------------------------
+       REQUEST MODAL
+    ------------------------------------------------------- */
+
+    const modal = $("#requestModal");
+    const requestForm = $("#requestForm");
+    const formError = $("#formError");
+    const cooldownMessage = $("#cooldownMessage");
+    const submitButton = $("#submitRequest");
+
+    function openRequestModal() {
+      modal.classList.add("open");
+      updateCooldownUI();
+    }
+
+    function closeRequestModal() {
+      modal.classList.remove("open");
+    }
+
+    $("#headerRequest").addEventListener("click", openRequestModal);
+    $("#heroRequest").addEventListener("click", openRequestModal);
+    $("#closeModal").addEventListener("click", closeRequestModal);
+    $("#cancelRequest").addEventListener("click", closeRequestModal);
+    $("#successClose").addEventListener("click", closeRequestModal);
+
+    modal.addEventListener("click", event => {
+      if (event.target === modal) closeRequestModal();
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeRequestModal();
+    });
+
+    /* -------------------------------------------------------
+       24-HOUR COOLDOWN
+    ------------------------------------------------------- */
+
+    function getRemainingCooldown() {
+      const lastRequest = Number(localStorage.getItem(COOLDOWN_KEY) || 0);
+
+      if (!lastRequest || !Number.isFinite(lastRequest)) return 0;
+
+      return Math.max(0, COOLDOWN_MS - (Date.now() - lastRequest));
+    }
+
+    function formatRemaining(ms) {
+      const totalSeconds = Math.ceil(ms / 1000);
       const hours = Math.floor(totalSeconds / 3600);
       const minutes = Math.floor((totalSeconds % 3600) / 60);
       const seconds = totalSeconds % 60;
@@ -778,87 +1516,63 @@
       return `${hours}h ${minutes}m ${seconds}s`;
     }
 
-    function updateCooldown() {
+    function updateCooldownUI() {
       const remaining = getRemainingCooldown();
+      const blocked = remaining > 0;
 
-      if (remaining > 0) {
-        cooldownMessage.classList.add("visible");
-        countdownText.textContent = "You can submit another request in: " +
-          formatRemainingTime(remaining);
-        submitButton.disabled = true;
-        submitButton.textContent = "Please wait";
+      cooldownMessage.classList.toggle("visible", blocked);
+      submitButton.disabled = blocked;
+
+      if (blocked) {
+        $("#cooldownTimer").textContent =
+          `You can submit another request in: ${formatRemaining(remaining)}`;
       } else {
-        cooldownMessage.classList.remove("visible");
-        submitButton.disabled = false;
-        submitButton.textContent = "Submit Request";
+        $("#cooldownTimer").textContent = "";
       }
     }
 
-    function showFormError(message) {
-      formError.textContent = message;
-      formError.classList.add("visible");
+    function startCooldownClock() {
+      if (cooldownInterval) clearInterval(cooldownInterval);
+
+      cooldownInterval = setInterval(() => {
+        updateCooldownUI();
+
+        if (getRemainingCooldown() <= 0) {
+          clearInterval(cooldownInterval);
+          cooldownInterval = null;
+        }
+      }, 1000);
     }
 
-    function clearFormError() {
-      formError.textContent = "";
-      formError.classList.remove("visible");
-    }
-
-    function openRequestModal() {
-      requestModal.classList.add("open");
-      document.body.style.overflow = "hidden";
-      updateCooldown();
-      clearFormError();
-    }
-
-    function closeRequestModal() {
-      requestModal.classList.remove("open");
-      document.body.style.overflow = "";
-    }
-
-    document.getElementById("openRequest").addEventListener("click", openRequestModal);
-    document.getElementById("closeRequest").addEventListener("click", closeRequestModal);
-    document.getElementById("cancelRequest").addEventListener("click", closeRequestModal);
-    document.getElementById("finishRequest").addEventListener("click", closeRequestModal);
-
-    requestModal.addEventListener("click", event => {
-      if (event.target === requestModal) closeRequestModal();
-    });
-
-    document.addEventListener("keydown", event => {
-      if (event.key === "Escape" && requestModal.classList.contains("open")) {
-        closeRequestModal();
-      }
-    });
-
-    setInterval(() => {
-      if (requestModal.classList.contains("open")) updateCooldown();
-    }, 1000);
-
-    /* --------------------------------------------------
-       SUBMIT REQUEST
-    -------------------------------------------------- */
+    /* -------------------------------------------------------
+       SEND REQUEST WITH WEB3FORMS
+    ------------------------------------------------------- */
 
     requestForm.addEventListener("submit", async event => {
       event.preventDefault();
-      clearFormError();
+
+      formError.classList.remove("visible");
+      formError.textContent = "";
 
       if (getRemainingCooldown() > 0) {
-        updateCooldown();
-        showFormError("You must wait before submitting another request.");
+        updateCooldownUI();
+        startCooldownClock();
         return;
       }
 
       if (!requestForm.reportValidity()) return;
 
-      submitButton.disabled = true;
-      submitButton.textContent = "Sending...";
+      if (!WEB3FORMS_ACCESS_KEY) {
+        formError.textContent = "The request system has not been configured.";
+        formError.classList.add("visible");
+        return;
+      }
 
       const formData = new FormData(requestForm);
 
       const payload = {
         access_key: WEB3FORMS_ACCESS_KEY,
-        subject: "New Mod Audit Review Request",
+        subject: "New Mod Audit review request",
         from_name: "Mod Audit",
         mod_name: formData.get("mod_name"),
         project_url: formData.get("project_url"),
@@ -866,10 +1580,15 @@
         minecraft_version: formData.get("minecraft_version"),
         mod_loader: formData.get("mod_loader"),
         review_type: formData.get("review_type"),
-        contact_email: formData.get("email") || "Not provided",
-        additional_information: formData.get("additional_information") || "None",
-        botcheck: formData.get("botcheck") || ""
+        contact_email: formData.get("contact_email") || "Not provided",
+        additional_information: formData.get("additional_information") || "None"
       };
+
+      submitButton.disabled = true;
+      submitButton.innerHTML = `
+        <span class="material-symbols-rounded">progress_activity</span>
+        Sending...
+      `;
 
       try {
         const response = await fetch(REQUEST_ENDPOINT, {
@@ -884,265 +1603,47 @@
         const result = await response.json();
 
         if (!response.ok || !result.success) {
-          throw new Error(result.message || "The request could not be submitted.");
+          throw new Error(result.message || "The request could not be sent.");
         }
 
-        // Start the cooldown only after a successful response.
-        try {
-          localStorage.setItem(COOLDOWN_KEY, String(Date.now()));
-        } catch {
-          // The request is still successful if browser storage is unavailable.
-        }
+        // Start cooldown only after successful submission.
+        localStorage.setItem(COOLDOWN_KEY, String(Date.now()));
 
-        requestFormArea.style.display = "none";
-        successScreen.style.display = "block";
+        requestForm.classList.add("hidden");
+        $("#successScreen").classList.add("visible");
+
         requestForm.reset();
+        updateCooldownUI();
+        startCooldownClock();
 
       } catch (error) {
-        console.error("Web3Forms submission error:", error);
-        showFormError(
-          "Your request could not be sent. Please check your connection and try again."
-        );
-        submitButton.disabled = false;
-        submitButton.textContent = "Submit Request";
+        console.error("Web3Forms error:", error);
+
+        formError.textContent =
+          error.message || "Something went wrong. Please try again later.";
+        formError.classList.add("visible");
+
+      } finally {
+        submitButton.innerHTML = `
+          Submit request
+          <span class="material-symbols-rounded">arrow_forward</span>
+        `;
+
+        updateCooldownUI();
       }
     });
 
-    /* --------------------------------------------------
-       THEME
-    -------------------------------------------------- */
-
-    const themeButton = document.getElementById("themeButton");
-
-    function getPreferredTheme() {
-      try {
-        const saved = localStorage.getItem("mod-audit-theme");
-        if (saved === "light" || saved === "dark") return saved;
-      } catch {}
-
-      return window.matchMedia("(prefers-color-scheme: dark)").matches
-        ? "dark"
-        : "light";
-    }
-
-    function applyTheme(theme) {
-      document.documentElement.dataset.theme = theme;
-      themeButton.textContent = theme === "dark" ? "☀ Light" : "☾ Dark";
-
-      try {
-        localStorage.setItem("mod-audit-theme", theme);
-      } catch {}
-    }
-
-    applyTheme(getPreferredTheme());
-
-    themeButton.addEventListener("click", () => {
-      const current = document.documentElement.dataset.theme;
-      applyTheme(current === "dark" ? "light" : "dark");
-    });
-
-    /* --------------------------------------------------
-       MOD DATABASE
-    -------------------------------------------------- */
-
-    const modList = document.getElementById("modList");
-    const modCount = document.getElementById("modCount");
-    const searchInput = document.getElementById("searchInput");
-    const modDetail = document.getElementById("modDetail");
-
-    let mods = [];
-
-    const reviewSections = [
-      ["compatibility", "Compatibility"],
-      ["performance", "Performance"],
-      ["stability", "Stability"],
-      ["security", "Security"],
-      ["code_quality", "Code Quality"],
-      ["documentation", "Documentation"],
-      ["maintenance", "Maintenance"]
-    ];
-
-    function escapeHTML(value) {
-      return String(value ?? "").replace(/[&<>"']/g, character => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#039;"
-      })[character]);
-    }
-
-    function renderMarkdown(value) {
-      if (!value) return "<p>No information available.</p>";
-
-      const html = marked.parse(String(value));
-      return DOMPurify.sanitize(html);
-    }
-
-    function getModSearchText(mod) {
-      return [
-        mod.title,
-        mod.description,
-        mod.author,
-        ...(Array.isArray(mod.loaders) ? mod.loaders : [])
-      ].join(" ").toLowerCase();
-    }
-
-    function renderMods() {
-      const query = searchInput.value.trim().toLowerCase();
-
-      const filtered = mods.filter(mod => getModSearchText(mod).includes(query));
-
-      modCount.textContent = `${filtered.length} ${filtered.length === 1 ? "mod" : "mods"}`;
-
-      if (!filtered.length) {
-        modList.innerHTML = '<div class="empty">No mods found.</div>';
-        return;
-      }
-
-      modList.innerHTML = filtered.map(mod => {
-        const loaders = Array.isArray(mod.loaders) ? mod.loaders.join(", ") : "Not specified";
-        const statusClass = String(mod.status || "").toLowerCase() === "verified"
-          ? "verified"
-          : "";
-
-        return `
-          <article class="mod-card" data-mod-id="${escapeHTML(mod.id)}" tabindex="0" role="button">
-            <div>
-              <h2>${escapeHTML(mod.title || "Untitled mod")}</h2>
-              <p>${escapeHTML(mod.description || "")}</p>
-              <div class="mod-meta">
-                <span>by ${escapeHTML(mod.author || "Unknown")}</span>
-                <span>Minecraft ${escapeHTML(mod.minecraft || "Unknown")}</span>
-                <span>${escapeHTML(loaders)}</span>
-              </div>
-            </div>
-            <span class="status ${statusClass}">${escapeHTML(mod.status || "Not reviewed")}</span>
-          </article>
-        `;
-      }).join("");
-
-      modList.querySelectorAll(".mod-card").forEach(card => {
-        const open = () => showMod(card.dataset.modId);
-
-        card.addEventListener("click", open);
-        card.addEventListener("keydown", event => {
-          if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault();
-            open();
-          }
-        });
-      });
-    }
-
-    function showMod(id) {
-      const mod = mods.find(item => String(item.id) === String(id));
-      if (!mod) return;
-
-      document.getElementById("detailTitle").textContent = mod.title || "Untitled mod";
-      document.getElementById("detailDescription").textContent = mod.description || "";
-
-      const metadata = `
-        <section class="detail-section">
-          <h3>Information</h3>
-          <div class="mod-meta">
-            <span><strong>Author:</strong> ${escapeHTML(mod.author || "Unknown")}</span>
-            <span><strong>Version:</strong> ${escapeHTML(mod.version || "Unknown")}</span>
-            <span><strong>Minecraft:</strong> ${escapeHTML(mod.minecraft || "Unknown")}</span>
-            <span><strong>Loader:</strong> ${escapeHTML(
-              Array.isArray(mod.loaders) ? mod.loaders.join(", ") : "Not specified"
-            )}</span>
-            <span><strong>Updated:</strong> ${escapeHTML(mod.updated || "Unknown")}</span>
-            <span><strong>Reviewed:</strong> ${escapeHTML(mod.reviewed || "Unknown")}</span>
-          </div>
-        </section>
-      `;
-
-      let reviewsHTML = "";
-
-      for (const [key, title] of reviewSections) {
-        const content = mod.reviews?.[key];
-
-        if (content) {
-          reviewsHTML += `
-            <section class="detail-section">
-              <h3>${title}</h3>
-              <div class="markdown">${renderMarkdown(content)}</div>
-            </section>
-          `;
-        }
-      }
-
-      const links = mod.links || {};
-      const linkItems = [
-        ["project", "Project page"],
-        ["source", "Source code"],
-        ["report", "Report an issue"]
-      ];
-
-      const linksHTML = linkItems
-        .filter(([key]) => isSafeExternalURL(links[key]))
-        .map(([key, label]) =>
-          `<a href="${escapeHTML(links[key])}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`
-        ).join("");
-
-      const linksSection = linksHTML ? `
-        <section class="detail-section">
-          <h3>Links</h3>
-          <div class="detail-links">${linksHTML}</div>
-        </section>
-      ` : "";
-
-      document.getElementById("detailContent").innerHTML =
-        metadata + reviewsHTML + linksSection;
-
-      modDetail.style.display = "block";
-      modDetail.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-
-    function isSafeExternalURL(value) {
-      if (typeof value !== "string") return false;
-
-      try {
-        const url = new URL(value);
-        return url.protocol === "https:" || url.protocol === "http:";
-      } catch {
-        return false;
-      }
-    }
-
-    async function loadMods() {
-      try {
-        const response = await fetch("./data/mods.json", { cache: "no-store" });
-
-        if (!response.ok) {
-          throw new Error(`Could not load mods.json (${response.status})`);
-        }
-
-        const data = await response.json();
-
-        if (!Array.isArray(data)) {
-          throw new Error("mods.json must contain a JSON array.");
-        }
-
-        mods = data;
-        renderMods();
-
-      } catch (error) {
-        console.error("Mod database error:", error);
-        modCount.textContent = "Database unavailable";
-        modList.innerHTML = `
-          <div class="empty">
-            Could not load the mod database.<br>
-            Check that <strong>data/mods.json</strong> exists and contains valid JSON.
-          </div>
-        `;
-      }
-    }
-
-    searchInput.addEventListener("input", renderMods);
+    /* -------------------------------------------------------
+       INITIALIZATION
+    ------------------------------------------------------- */
 
     loadMods();
+
+    // Open a mod directly when its ID is present in the URL.
+    window.addEventListener("load", () => {
+      const id = decodeURIComponent(location.hash.slice(1));
+      if (id) openMod(id);
+    });
   </script>
 </body>
 </html>
