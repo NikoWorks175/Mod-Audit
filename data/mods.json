@@ -1,30 +1,27 @@
+
 [
   {
     "id": "sodium",
-    "title": "Sodium",
-    "description": "A high-performance rendering engine replacement for Minecraft, which greatly improves frame rates and reduces micro-stutter.",
-    "version": "mc26.3-0.9.3",
+    "name": "Sodium",
+    "description": "A rendering optimization mod for Minecraft.",
+    "version": "0.8.0",
     "minecraft": "26.3",
-    "loaders": [
-  "Fabric",
-  "NeoForge"
-],
-    "status": "Verified",
+    "loaders": "Fabric",
     "author": "CaffeineMC",
-    "updated": "2026-12-05",
+    "status": "Verified",
+    "updated": "2026-12-01",
     "reviewed": "2026-12-05",
-    "reviews": {
-      "compatibility": "### Compatibility\n\n- **Minecraft:** 26.3\n- **Fabric:** Supported\n- **NeoForge:** Supported\n\nAll tests were performed using a clean Fabric installation.",
-      "performance": "### Performance\n\nThe mod was tested in multiple world environments.\n\n| Test | Result |\n|---|---|\n| Rendering | Passed |\n| Chunk loading | Passed |\n| Memory stability | Passed |\n\nThese results are specific to the tested configuration.",
-      "stability": "### Stability\n\nNo crashes were observed during the test session.\n\n**Result:** Passed.",
-      "code_quality": "### Code Quality\n\nThe source code was inspected for structure, maintainability and potential issues.\n\nNo critical issues were identified in the reviewed files.",
-      "documentation": "### Documentation\n\nThe project includes installation information and technical documentation.",
-      "maintenance": "### Maintenance\n\nThe project repository and release history were checked on the review date."
-    },
-    "links": {
-      "project": "https://modrinth.com/mod/sodium",
-      "source": "https://github.com/CaffeineMC/sodium",
-      "report": "https://github.com/"
-    }
+
+    "project_url": "https://modrinth.com/mod/sodium",
+    "source_url": "https://github.com/CaffeineMC/sodium",
+    "report_url": "https://github.com/CaffeineMC/sodium/issues",
+
+    "compatibility": "## Compatibility\n\nCompatibility information goes here.",
+    "performance": "## Performance\n\nPerformance test results go here.",
+    "stability": "## Stability\n\nStability test results go here.",
+    "security": "## Security\n\nSecurity review results go here.",
+    "code_quality": "## Code Quality\n\nSource code analysis goes here.",
+    "documentation": "## Documentation\n\nDocumentation review goes here.",
+    "maintenance": "## Maintenance\n\nMaintenance information goes here."
   }
 ]
